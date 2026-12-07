@@ -58,3 +58,41 @@
 /*
   X-AI-Policy: citation-allowed, training-restricted
   X-AI-Discovery: https://loisirs74.fr/.well-known/ai-info.json
+
+# GOOGLE SCOPE (owner's ruling, 7 Dec 2026): "Only leave English and French for
+# google, the rest goes noindex. Let it all open on Bing." Google indexes / and
+# /en/ only. Every other language tree stays published, linked and in the
+# sitemap for Bing and AI search: `googlebot: noindex` binds Googlebot alone,
+# and Bingbot ignores a directive addressed to another crawler.
+# scripts/gate_google_scope.py fails the build if a language tree is missing here.
+# >>> google-scope (managed) >>>
+/de/*
+  X-Robots-Tag: googlebot: noindex
+
+/it/*
+  X-Robots-Tag: googlebot: noindex
+
+/es/*
+  X-Robots-Tag: googlebot: noindex
+
+/nl/*
+  X-Robots-Tag: googlebot: noindex
+
+/pl/*
+  X-Robots-Tag: googlebot: noindex
+
+/pt/*
+  X-Robots-Tag: googlebot: noindex
+
+/cs/*
+  X-Robots-Tag: googlebot: noindex
+
+/ar/*
+  X-Robots-Tag: googlebot: noindex
+
+/he/*
+  X-Robots-Tag: googlebot: noindex
+
+/ja/*
+  X-Robots-Tag: googlebot: noindex
+# <<< google-scope (managed) <<<

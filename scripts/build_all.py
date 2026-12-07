@@ -436,6 +436,12 @@ def inject_hub_photos():
     print(out.stdout.strip())
 
 
+def google_scope_gate():
+    """Google indexes French and English only; every other language carries a
+    googlebot-only noindex header (owner's ruling, 7 Dec 2026). Bing: all."""
+    subprocess.check_call([sys.executable, str(SCRIPTS / "gate_google_scope.py")], cwd=str(ROOT))
+
+
 def status_gate():
     """JOB 6 gate: every fiche must have an explicit status (draft|verified|
     published). Print the distribution. Block if any fiche has status=None."""
@@ -704,6 +710,7 @@ def main():
     run("hygiene gate (Tier 1/2 scan)", hygiene_gate)
     run("tarif roster-completeness gate", tarif_completeness_gate)
     run("wikimedia thumbnail gate (no hotlinked Commons originals)", wikimedia_thumb_gate)
+    run("google scope gate (fr + en only for Google; all languages for Bing)", google_scope_gate)
     run("card-sized image variants (before any page renders)", build_card_variants)
     run("render fiche pages", render_all_fiches)
     run("rebuild catalog index", rebuild_catalog_index)
